@@ -1,0 +1,734 @@
+{
+  "info": {
+    "_postman_id": "1b49a424-8311-40f7-a2f6-b873f9809e4c",
+    "name": "Spice integration acceptance",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46783813"
+  },
+  "item": [
+    {
+      "name": "01 Valid Pune",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(200); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX101\", \"city\": \"Pune\", \"amount_minor\": 125000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 200; delivery delta 1."
+      },
+      "response": []
+    },
+    {
+      "name": "02 Valid Chennai",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(200); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX102\", \"city\": \"Chennai\", \"amount_minor\": 89000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 200; delivery delta 1."
+      },
+      "response": []
+    },
+    {
+      "name": "03 Duplicate TX101",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(200); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX101\", \"city\": \"Pune\", \"amount_minor\": 125000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 200; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "04 Failed transaction",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(200); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX103\", \"city\": \"Delhi\", \"amount_minor\": 45000, \"currency\": \"INR\", \"status\": \"failed\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 200; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "05 Missing city",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(400); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX101\", \"amount_minor\": 125000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 400; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "06 Malformed JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(400); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"broken\":"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 400; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "07 Bad event key",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(401); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "incorrect-test-key"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX101\", \"city\": \"Pune\", \"amount_minor\": 125000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 401; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "08 Unknown transaction",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(404); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX999\", \"city\": \"Pune\", \"amount_minor\": 125000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 404; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "09 Amount mismatch",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(409); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX101\", \"city\": \"Pune\", \"amount_minor\": 125001, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 409; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "10 Unknown weather city",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(502); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX104\", \"city\": \"Unknown\", \"amount_minor\": 32000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Use normal configuration. Expected 502; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "11 Weather unauthorized",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(502); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX105\", \"city\": \"Pune\", \"amount_minor\": 72000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Set WEATHER_API_KEY to a different value in middleware only. Expected 502; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "12 Weather unavailable",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(502); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX105\", \"city\": \"Pune\", \"amount_minor\": 72000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Set WEATHER_API_URL=http://127.0.0.1:8766/weather-error. Expected 502; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "13 Weather timeout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(504); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX105\", \"city\": \"Pune\", \"amount_minor\": 72000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Set WEATHER_API_URL=http://127.0.0.1:8766/weather-slow. Expected 504; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "14 Invalid forecast response",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(502); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX105\", \"city\": \"Pune\", \"amount_minor\": 72000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Set WEATHER_API_URL=http://127.0.0.1:8766/weather-invalid. Expected 502; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "15 Receiver rejects",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(502); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX105\", \"city\": \"Pune\", \"amount_minor\": 72000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Set NOTIFICATION_URL=http://127.0.0.1:8766/notify-reject. Expected 502; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "16 Receiver unavailable",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(502); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX105\", \"city\": \"Pune\", \"amount_minor\": 72000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Set NOTIFICATION_URL=http://127.0.0.1:8766/notify-error. Expected 502; delivery delta 0."
+      },
+      "response": []
+    },
+    {
+      "name": "17 Receiver timeout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Expected status\", function () { pm.response.to.have.status(504); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{event_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX105\", \"city\": \"Pune\", \"amount_minor\": 72000, \"currency\": \"INR\", \"status\": \"success\"}"
+        },
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "description": "Set NOTIFICATION_URL=http://127.0.0.1:8766/notify-slow. Expected 504; delivery delta 0."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "middleware_url",
+      "value": "http://127.0.0.1:8765"
+    },
+    {
+      "key": "event_key",
+      "value": ""
+    }
+  ]
+}

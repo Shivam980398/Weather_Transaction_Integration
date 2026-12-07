@@ -1,0 +1,2 @@
+Submit one Google Drive folder with authorized reviewer Viewer access by 07 December 2026.
+Include GitHub repository link with source and setup documentation; finalized Postman collection; Technical_Implementation_Summary.pdf (architecture, environment, schema, error handling, actual results); Integration_Test_Log.csv; Supplemental_Test_Log.csv; genuine delivery evidence (sanitized deliveries.jsonl and screenshots or request logs); COMPLETION_NOTE.txt with links and actual test counts. Do not submit keys or claim unperformed tests.

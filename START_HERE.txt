@@ -1,0 +1,7 @@
+Spice Software Studio India | Transaction-to-weather integration
+Job ID: z2m7mWKJHB6qC8S8O7bE | INR 799 | Due 07 December 2026 | 1 business day
+1. Read INPUT_FILES/API_CONTRACT.md, TECHNICAL_SPECIFICATION.md, README_SETUP.md and inspect transactions.sqlite, weather.json and fixtures.
+2. Configure environment variables and start reference_services.py and middleware.py.
+3. Complete middleware.py: authenticate, validate, reconcile, fetch weather, forward exact JSON, persist duplicate protection and handle failures.
+4. Run all 17 Postman scenarios and five supplemental checks using the supplied instructions. Record actual HTTP, UTC and evidence in both CSV logs.
+5. Write Technical_Implementation_Summary.pdf and submit according to SUBMISSION_CHECKLIST.txt. Keep secrets out of GitHub.

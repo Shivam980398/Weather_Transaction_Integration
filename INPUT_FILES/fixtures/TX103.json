@@ -1,0 +1,7 @@
+{
+  "transaction_id": "TX103",
+  "city": "Delhi",
+  "amount_minor": 45000,
+  "currency": "INR",
+  "status": "failed"
+}

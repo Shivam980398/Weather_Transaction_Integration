@@ -1,0 +1,18 @@
+ID,Scenario,Expected,Expected delivery delta,Actual HTTP,UTC timestamp,Observed result,Evidence,Pass/Fail
+A01,Valid Pune,200,1,200,2026-12-06T19:26:53.262483+00:00,HTTP 200 returned; TX101 delivered once with Pune weather,middleware event_delivered TX101; deliveries.jsonl line 1; Postman 200 OK,Pass
+A02,Valid Chennai,200,1,200,2026-12-06T19:27:10.492230+00:00,HTTP 200 returned; TX102 delivered once with Chennai weather,middleware event_delivered TX102; deliveries.jsonl line 2; Postman 200 OK,Pass
+A03,Duplicate TX101,200,0,200,2026-12-06T19:27:15.997334+00:00,HTTP 200 returned; duplicate TX101 ignored with delivered:false,middleware duplicate_ignored TX101; Postman 200 OK status duplicate,Pass
+A04,Failed transaction,200,0,200,2026-12-06T19:27:31.795807+00:00,HTTP 200 returned; failed transaction TX103 ignored with delivered:false,middleware transaction_failed_ignored TX103; Postman 200 OK status ignored,Pass
+A05,Missing city,400,0,400,2026-12-06T19:27:25.348555+00:00,HTTP 400 returned with invalid request payload reason missing_city,middleware validation_failed reason missing_city; Postman 400 Bad Request,Pass
+A06,Malformed JSON,400,0,400,2026-12-06T19:27:21.384324+00:00,HTTP 400 returned with invalid request payload reason malformed_json,middleware validation_failed reason malformed_json; Postman 400 Bad Request,Pass
+A07,Bad event key,401,0,401,2026-12-06T19:28:10.592202+00:00,HTTP 401 returned with error unauthorized,middleware auth_failed; Postman 401 Unauthorized,Pass
+A08,Unknown transaction,404,0,404,2026-12-06T19:28:17.124275+00:00,HTTP 404 returned with error unknown transaction for TX999,middleware transaction_not_found TX999; Postman 404 Not Found,Pass
+A09,Amount mismatch,409,0,409,2026-12-06T19:28:22.978769+00:00,HTTP 409 returned for amount mismatch on TX101,middleware transaction_mismatch TX101,Pass
+A10,Unknown weather city,502,0,502,2026-12-06T19:28:29.616733+00:00,HTTP 502 returned for unresolved weather city Unknown on TX104,middleware weather_lookup_failed TX104 city Unknown http_status 502,Pass
+A11,Weather unauthorized,502,0,502,2026-12-06T19:34:24.682007+00:00,HTTP 502 returned when WEATHER_API_KEY was invalid for TX105,middleware weather_lookup_failed TX105 Pune http_status 502,Pass
+A12,Weather unavailable,502,0,502,2026-12-06T19:35:34.825098+00:00,HTTP 502 returned when WEATHER_API_URL pointed to /weather-error,middleware weather_lookup_failed TX105 Pune http_status 502,Pass
+A13,Weather timeout,504,0,504,2026-12-06T19:36:24.836843+00:00,HTTP 504 returned when WEATHER_API_URL pointed to /weather-slow,middleware weather_lookup_failed TX105 Pune http_status 504,Pass
+A14,Invalid forecast response,502,0,502,2026-12-06T19:36:55.708488+00:00,HTTP 502 returned when WEATHER_API_URL pointed to /weather-invalid,middleware weather_lookup_failed TX105 Pune http_status 502,Pass
+A15,Receiver rejects,502,0,502,2026-12-06T19:37:21.489308+00:00,HTTP 502 returned when NOTIFICATION_URL pointed to /notify-reject,middleware notification_failed TX105 http_status 502,Pass
+A16,Receiver unavailable,502,0,502,2026-12-06T19:37:50.319280+00:00,HTTP 502 returned when NOTIFICATION_URL pointed to /notify-error,middleware notification_failed TX105 http_status 502,Pass
+A17,Receiver timeout,504,0,504,2026-12-06T19:38:19.236758+00:00,HTTP 504 returned when NOTIFICATION_URL pointed to /notify-slow,middleware notification_failed TX105 http_status 504,Pass

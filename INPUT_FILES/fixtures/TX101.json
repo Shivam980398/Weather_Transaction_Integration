@@ -1,0 +1,7 @@
+{
+  "transaction_id": "TX101",
+  "city": "Pune",
+  "amount_minor": 125000,
+  "currency": "INR",
+  "status": "success"
+}

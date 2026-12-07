@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+
+# Local runtime state & generated outputs
+processed.sqlite
+deliveries.jsonl

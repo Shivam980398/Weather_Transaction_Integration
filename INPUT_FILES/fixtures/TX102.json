@@ -1,0 +1,7 @@
+{
+  "transaction_id": "TX102",
+  "city": "Chennai",
+  "amount_minor": 89000,
+  "currency": "INR",
+  "status": "success"
+}

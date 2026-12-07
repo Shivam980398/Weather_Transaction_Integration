@@ -1,0 +1,14 @@
+{
+  "Pune": {
+    "temperature_c": 24,
+    "condition": "Partly cloudy"
+  },
+  "Chennai": {
+    "temperature_c": 29,
+    "condition": "Clear"
+  },
+  "Delhi": {
+    "temperature_c": 17,
+    "condition": "Cloudy"
+  }
+}
